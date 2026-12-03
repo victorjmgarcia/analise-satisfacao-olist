@@ -22,11 +22,31 @@ Outros pontos que encontrei:
 
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licença CC BY-NC-SA 4.0. Usei 8 das 9 tabelas (pedidos, itens, pagamentos, avaliações, clientes, produtos, vendedores e tradução das categorias). A de geolocalização ficou de fora.
 
+## Modelagem e regras dos indicadores
+
+![Modelagem das tabelas](10_modelagem_tabelas.png)
+
+A tabela de pedidos fica no centro e as outras se ligam a ela pelo `order_id`, `customer_id`, `product_id` e `seller_id`. Itens, pagamentos e avaliações podem ter mais de uma linha por pedido, então agreguei cada uma por `order_id` antes de juntar. Se juntasse direto, um pedido com 3 itens apareceria 3 vezes e o valor ficaria triplicado.
+
+A base final do dashboard tem granularidade de 1 linha por pedido (99.441 pedidos).
+
+Regras que usei nos indicadores:
+
+- Pedido atrasado: data de entrega ao cliente maior que a data prevista, comparando só o dia.
+- Tempo de entrega: dias entre a compra e a entrega ao cliente.
+- Data de entrega só vale para pedidos com status entregue. Achei pedidos com data de entrega e outro status, e nesses casos deixei a data vazia.
+- Avaliação: quando o pedido tem mais de uma, fico com a mais recente.
+- Avaliação negativa: nota 1 ou 2. Neutra: 3. Positiva: 4 ou 5.
+- Pagamento: um pedido pode ter mais de uma forma (ex: cartão + voucher). Somo os valores e considero como forma principal a de maior valor. Parcelas iguais a 0 viraram 1.
+- Análise de nota x atraso: só pedidos entregues e com avaliação.
+- Recompra: contei pelo `customer_unique_id`, porque o `customer_id` muda a cada pedido. Contando pelo `customer_id` ninguém pareceria cliente recorrente.
+
 ## O que tem no repositório
 
 - `projeto_final_olist.ipynb`: notebook com o tratamento, as análises e a exportação
 - `olist_bigquery.sql`: o mesmo tratamento e algumas análises em SQL, pra rodar no BigQuery
 - `01_...png` a `09_...png`: os gráficos gerados no notebook
+- `10_modelagem_tabelas.png`: diagrama das tabelas e relacionamentos
 - `pedidos_dashboard_parte1.csv` a `parte4.csv`: a tabela de pedidos tratada que alimenta o dashboard (dividida em 4 partes por causa do limite de tamanho do upload)
 
 ## Ferramentas
