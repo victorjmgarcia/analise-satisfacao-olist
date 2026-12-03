@@ -25,9 +25,9 @@ Outros pontos que encontrei:
 ## O que tem no repositório
 
 - `projeto_final_olist.ipynb`: notebook com o tratamento, as análises e a exportação
-- `sql/olist_bigquery.sql`: o mesmo tratamento e algumas análises em SQL, pra rodar no BigQuery
-- `dados_dashboard/`: a tabela de pedidos tratada que alimenta o dashboard (dividida em 4 partes por causa do limite de tamanho do upload)
-- `graficos/`: os gráficos gerados no notebook
+- `olist_bigquery.sql`: o mesmo tratamento e algumas análises em SQL, pra rodar no BigQuery
+- `01_...png` a `09_...png`: os gráficos gerados no notebook
+- `pedidos_dashboard_parte1.csv` a `parte4.csv`: a tabela de pedidos tratada que alimenta o dashboard (dividida em 4 partes por causa do limite de tamanho do upload)
 
 ## Ferramentas
 
@@ -35,7 +35,7 @@ Python (pandas, matplotlib, seaborn) no Google Colab, SQL no BigQuery e Looker S
 
 ## Como rodar
 
-Baixe a base no Kaggle (link acima), suba o notebook no Google Colab, crie uma pasta `dados_brutos` com os CSVs e rode todas as células. As pastas `dados_tratados` e `graficos` são criadas pelo próprio notebook.
+Baixe a base no Kaggle (link acima), suba o notebook no Google Colab, crie uma pasta `dados_brutos` com os CSVs e rode todas as células. O notebook cria as pastas `dados_tratados` e `graficos` sozinho.
 
 ## Etapas
 
