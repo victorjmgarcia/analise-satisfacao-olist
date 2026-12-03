@@ -18,6 +18,24 @@ Outros pontos que encontrei:
 
 [Abrir o dashboard no Looker Studio](https://lookerstudio.google.com/reporting/47c186aa-db0b-4189-b4dd-ee21661cf669)
 
+## Principais gráficos
+
+**Atraso x nota:** a nota média cai de 4,29 para 2,27 quando o pedido atrasa.
+
+![Atraso x nota](06_atraso_vs_nota.png)
+
+**Tempo de entrega por estado:** Nordeste e Norte esperam bem mais que o Sudeste.
+
+![Tempo de entrega por UF](08_tempo_entrega_por_uf.png)
+
+**Evolução de pedidos e receita:**
+
+![Série temporal de pedidos e receita](03_serie_temporal_pedidos_receita.png)
+
+**Categorias com mais receita:**
+
+![Top categorias por receita](09_top_categorias_receita.png)
+
 ## Dados
 
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licença CC BY-NC-SA 4.0. Usei 8 das 9 tabelas (pedidos, itens, pagamentos, avaliações, clientes, produtos, vendedores e tradução das categorias). A de geolocalização ficou de fora.
@@ -63,4 +81,14 @@ Baixe a base no Kaggle (link acima), suba o notebook no Google Colab, crie uma p
 2. **Análise exploratória:** média e mediana, distribuição, outliers pelo IQR, evolução mensal, dia da semana e horário, correlação de Spearman, atraso x nota, dispersão e comparação por estado, categoria e forma de pagamento.
 3. **Visualização:** gráficos no notebook e dashboard interativo no Looker Studio.
 
-Victor
+## Limitações
+
+- A relação entre atraso e nota é uma associação, não prova de causa. Outros fatores ligados ao atraso (produto, vendedor, região) podem pesar junto.
+- Os dados vão de 2016 a 2018. Prazos e padrões de entrega do e-commerce brasileiro mudaram desde então.
+- Só uma parte dos clientes deixa avaliação, e quem teve problema tende a avaliar mais. As taxas de avaliação negativa podem estar acima da realidade de todos os pedidos.
+- A base é de um único marketplace e não representa todo o e-commerce do país.
+
+## Autor
+
+Victor José de Morais Garcia, analista de dados júnior em Fortaleza-CE.
+[LinkedIn](https://www.linkedin.com/in/victorjmgarcia) · [GitHub](https://github.com/victorjmgarcia) · victor.jdmg@gmail.com
