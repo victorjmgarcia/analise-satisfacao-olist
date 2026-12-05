@@ -1,4 +1,4 @@
--- projeto final EBAC - olist (BigQuery)
+-- análise de satisfação - e-commerce olist (BigQuery)
 -- subi os csvs num dataset chamado olist com os nomes:
 -- orders, order_items, order_payments, order_reviews, customers, products, sellers
 -- trocar seu-projeto pelo id do projeto

@@ -1,7 +1,5 @@
 # Análise de dados do e-commerce Olist
 
-Projeto final do curso de Analista de Dados da EBAC.
-
 Usei a base pública da Olist (Kaggle), com cerca de 100 mil pedidos feitos entre 2016 e 2018, pra responder uma pergunta: o que mais influencia a nota que o cliente dá ao pedido?
 
 ## Resultado principal
@@ -61,7 +59,7 @@ Regras que usei nos indicadores:
 
 ## O que tem no repositório
 
-- `projeto_final_olist.ipynb`: notebook com o tratamento, as análises e a exportação
+- `analise_satisfacao_olist.ipynb`: notebook com o tratamento, as análises e a exportação
 - `olist_bigquery.sql`: o mesmo tratamento e algumas análises em SQL, pra rodar no BigQuery
 - `01_...png` a `09_...png`: os gráficos gerados no notebook
 - `10_modelagem_tabelas.png`: diagrama das tabelas e relacionamentos
